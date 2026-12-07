@@ -1,0 +1,32 @@
+name: Hygiene
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  conflict-markers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan conflict markers
+        run: |
+          if git grep -n -E '^(<<<<<<< |>>>>>>> )' -- '*.ts' '*.js' '*.mjs' '*.json' '*.html' '*.css' '*.yml' '*.yaml'; then
+            echo "Conflict markers detected"; exit 1
+          else
+            status=$?
+            test "$status" -eq 1
+          fi

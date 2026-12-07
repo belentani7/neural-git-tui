@@ -10,3 +10,15 @@ __pycache__/
 *.pyo
 htmlcov/
 playwright-report/
+
+# Dependencies, build output and local configuration
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
